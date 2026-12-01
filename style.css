@@ -1,0 +1,496 @@
+
+/* =================================
+   1. GLOBAL DESIGN
+================================= */
+
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --border: #334155;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary: #38bdf8;
+  --primary-hover: #0ea5e9;
+  --accent: #f43f5e;
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(14, 165, 233, 0.13), transparent 30%),
+    radial-gradient(circle at 90% 90%, rgba(56, 189, 248, 0.10), transparent 30%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  padding: 2rem 1.25rem;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
+  animation: pageEnter 0.8s ease both;
+}
+
+
+/* =================================
+   2. HEADER DESIGN
+================================= */
+
+header {
+  text-align: left;
+  padding: 2rem;
+  background: linear-gradient(
+    120deg,
+    #0c4a6e,
+    #0369a1,
+    #0ea5e9,
+    #2563eb
+  );
+  background-size: 250% 250%;
+  animation: gradientMove 8s ease infinite;
+  border-radius: 18px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 10px 30px rgba(14, 165, 233, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 750;
+  color: white;
+  margin-bottom: 0.4rem;
+  position: relative;
+  z-index: 1;
+}
+
+header p {
+  color: #e0f2fe;
+  font-size: 0.95rem;
+  position: relative;
+  z-index: 1;
+}
+
+header::after {
+  content: "✦";
+  position: absolute;
+  right: 35px;
+  top: 5px;
+  font-size: 100px;
+  color: rgba(255, 255, 255, 0.15);
+  animation: floatStar 4s ease-in-out infinite;
+}
+
+
+/* =================================
+   3. SEARCH CONTROLS
+================================= */
+
+.controls-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem;
+  display: flex;
+  gap: 0.7rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.3s ease;
+}
+
+.controls-card:focus-within {
+  box-shadow: 0 8px 28px rgba(56, 189, 248, 0.12);
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  background: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  color: var(--text);
+  font-size: 0.95rem;
+  outline: none;
+  transition: 0.2s;
+}
+
+input[type="text"]::placeholder {
+  color: #64748b;
+}
+
+input[type="text"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+
+/* =================================
+   4. BUTTONS
+================================= */
+
+button {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #082f49;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.3rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #0ea5e9, #7dd3fc);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(56, 189, 248, 0.2);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: #334155;
+  color: #cbd5e1;
+}
+
+.btn-secondary:hover {
+  background: #475569;
+  color: white;
+}
+
+
+/* =================================
+   5. STATUS MESSAGE
+================================= */
+
+.status-msg {
+  min-height: 1.5rem;
+  margin-bottom: 1.2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+
+/* =================================
+   6. DASHBOARD LAYOUT
+================================= */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  min-width: 0;
+  transition: box-shadow 0.3s ease;
+}
+
+.panel:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+/* =================================
+   7. PANEL HEADERS & BADGES
+================================= */
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+}
+
+.panel-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #e0f2fe;
+}
+
+.badge {
+  background: #164e63;
+  color: #7dd3fc;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.25s ease;
+}
+
+.badge:hover {
+  transform: scale(1.08);
+}
+
+.badge-accent {
+  background: #4c1d36;
+  color: #fda4af;
+}
+
+
+/* =================================
+   8. PRODUCT CARDS
+================================= */
+
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.item-card {
+  background: linear-gradient(135deg, #26364d, #1e293b);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+  animation: cardEnter 0.45s ease both;
+}
+
+.item-card:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 10px 22px rgba(14, 165, 233, 0.12);
+  transform: translateY(-5px) scale(1.01);
+}
+
+.item-card > div {
+  min-width: 0;
+}
+
+.item-card img {
+  flex-shrink: 0;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.item-card:hover img {
+  transform: scale(1.06);
+}
+
+.item-card h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--text);
+}
+
+.item-card small {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+
+/* =================================
+   9. SAVE & REMOVE BUTTONS
+================================= */
+
+.btn-save {
+  flex-shrink: 0;
+  background: #164e63;
+  border: 1px solid #0e7490;
+  color: #7dd3fc;
+  padding: 0.45rem 0.85rem;
+  border-radius: 7px;
+  font-size: 0.8rem;
+}
+
+.btn-save:hover {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #082f49;
+}
+
+.btn-remove {
+  flex-shrink: 0;
+  background: #4c1d36;
+  border: 1px solid #9f365c;
+  color: #fda4af;
+  padding: 0.45rem 0.85rem;
+  border-radius: 7px;
+  font-size: 0.8rem;
+}
+
+.btn-remove:hover {
+  background: #be345b;
+  color: white;
+}
+
+
+/* =================================
+   10. EMPTY STATE
+================================= */
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 2.5rem 1rem;
+  font-size: 0.9rem;
+  background: #172338;
+  border-radius: 12px;
+  animation: fadeIn 0.5s ease;
+}
+
+
+/* =================================
+   11. ANIMATIONS
+================================= */
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floatStar {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-12px) rotate(15deg);
+  }
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+/* =================================
+   12. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 1rem 0.75rem;
+  }
+
+  header {
+    padding: 1.5rem;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  header::after {
+    font-size: 65px;
+    right: 15px;
+  }
+
+  .controls-card {
+    flex-wrap: wrap;
+    padding: 0.9rem;
+  }
+
+  .controls-card input {
+    flex: 1 1 100%;
+  }
+
+  .controls-card button {
+    flex: 1;
+  }
+
+  .panel {
+    padding: 0.9rem;
+  }
+
+  .item-card {
+    flex-wrap: wrap;
+  }
+
+  .panel-header h2 {
+    font-size: 1rem;
+  }
+}
+
+
+/* =================================
+   13. ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
